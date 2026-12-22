@@ -36,6 +36,13 @@ jobs:
           test -f project/build.gradle
           test -f project/src/main/resources/fabric.mod.json
 
+      - name: Patch Minecraft 1.21.4 gliding API
+        run: |
+          FILE="project/src/main/java/cc/perly/gui/render/FxRenderer.java"
+          grep -q 'player.isFallFlying()' "$FILE"
+          sed -i 's/player\.isFallFlying()/player.isGliding()/g' "$FILE"
+          grep -q 'player.isGliding()' "$FILE"
+
       - name: Build mod
         run: gradle -p project --no-daemon clean build
 
